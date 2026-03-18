@@ -23,8 +23,8 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./data:/data
-      - ./logs:/app/logs
+      - /root/docker/new-api/data:/data
+      - /root/docker/new-api/logs:/app/logs
     environment:
 #      - SQL_DSN=postgresql://root:123456@postgres:5432/new-api # ⚠️ IMPORTANT: Change the password in production!
       - SQL_DSN=root:${MYSQL_ROOT_PASSWORD:-123456}@tcp(mysql:3306)/new-api  # Point to the mysql service, uncomment if using MySQL
@@ -82,15 +82,15 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}  # ⚠️ IMPORTANT: Change this password in production!
       MYSQL_DATABASE: new-api
     volumes:
-      - mysql_data:/var/lib/mysql
+      - /root/docker/mysql/mysql_data:/var/lib/mysql
     networks:
       - new-api-network
 #    ports:
 #      - "3306:3306"  # Uncomment if you need to access MySQL from outside Docker
 
-volumes:
+#volumes:
 #  pg_data:
-  mysql_data:
+#  mysql_data:
 
 networks:
   new-api-network:
